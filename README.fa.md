@@ -496,3 +496,7 @@ npm run check
 ```
 
 ‏این command عملیات build، typecheck و testها را اجرا می‌کند. اجرای آن برای Quick Start در محیط production الزامی نیست.
+
+## پراکسی SOCKS5 اختیاری برای Agent
+
+متغیر AGENT_RELAY_PROXY_URL را با نشانی پراکسی به‌شکل socks5h://<proxy-host>:<proxy-port> در محیط اجرای Agent تنظیم کنید و سرویس را راه‌اندازی مجدد کنید. تنها اتصال WebSocket به Relay از پراکسی عبور می‌کند و DNS نیز از همان مسیر انجام می‌شود. بدون این متغیر، اتصال مستقیم است. اطلاعات محرمانه را وارد Git نکنید. برای مسیرهای کند، Relay از تنظیمات AGENT_HELLO_TIMEOUT_MS و WS_HEARTBEAT_MS پشتیبانی می‌کند. افزایش بیش از حد این مقادیر، تشخیص قطع اتصال را به تأخیر می‌اندازد.

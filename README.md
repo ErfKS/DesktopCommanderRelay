@@ -512,3 +512,7 @@ npm run check
 ```
 
 That command builds, typechecks, and runs the tests. It is not required by the production Quick Start.
+
+## Optional SOCKS5 proxy for the relay agent
+
+Set AGENT_RELAY_PROXY_URL to socks5h://<proxy-host>:<proxy-port> in the agent environment and restart the agent service. Only its WebSocket connection to the relay uses the proxy; DNS is resolved via the proxy. Unset the variable for direct connections. Keep credentials out of Git. For slow connections, the relay supports AGENT_HELLO_TIMEOUT_MS and WS_HEARTBEAT_MS; increase them only as necessary because longer intervals delay dead-peer detection.

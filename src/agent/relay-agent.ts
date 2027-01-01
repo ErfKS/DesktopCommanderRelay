@@ -1,5 +1,6 @@
 import os from 'node:os';
 import WebSocket from 'ws';
+import { SocksProxyAgent } from 'socks-proxy-agent';
 import { LocalDesktopCommander } from './local-desktop-commander.js';
 import { BrowserController, BROWSER_TOOLS } from './browser-controller.js';
 import { captureLinuxScreenshot } from './screenshot.js';
@@ -75,7 +76,9 @@ export class RelayAgent {
     console.error(`[agent] connecting to relay ${this.relayUrl} as '${this.deviceId}' with ${tools.length} tools`);
 
     await new Promise<void>((resolve, reject) => {
+      const proxyUrl = envOptional('AGENT_RELAY_PROXY_URL');
       const ws = new WebSocket(this.relayUrl, {
+        ...(proxyUrl ? { agent: new SocksProxyAgent(proxyUrl) } : {}),
         headers: {
           Authorization: `Bearer ${this.token}`,
           'X-Desktop-Commander-Device-Id': this.deviceId,
